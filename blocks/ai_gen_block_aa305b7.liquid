@@ -1,0 +1,560 @@
+{% doc %}
+  @prompt
+    i need to add the heading with the text everything need to be coustmaziable and also add the animation too, and also add text section, both heading and text discerption separate section with animation and fully customizable 
+    heading should be on top , add section where i can change the animation too
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-animated-content-{{ ai_gen_id }} {
+    padding: {{ block.settings.padding_top }}px {{ block.settings.padding_horizontal }}px {{ block.settings.padding_bottom }}px;
+    background-color: {{ block.settings.background_color }};
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  .ai-animated-content__inner-{{ ai_gen_id }} {
+    max-width: {{ block.settings.content_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }} {
+    color: {{ block.settings.heading_color }};
+    font-size: {{ block.settings.heading_size }}px;
+    margin: 0 0 {{ block.settings.heading_spacing }}px;
+    opacity: 0;
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-fade-up {
+    transform: translateY({{ block.settings.heading_animation_distance }}px);
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-fade-down {
+    transform: translateY(-{{ block.settings.heading_animation_distance }}px);
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-fade-left {
+    transform: translateX({{ block.settings.heading_animation_distance }}px);
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-fade-right {
+    transform: translateX(-{{ block.settings.heading_animation_distance }}px);
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-zoom-in {
+    transform: scale(0.8);
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-zoom-out {
+    transform: scale(1.2);
+  }
+
+  .ai-animated-content__heading-{{ ai_gen_id }}.ai-animated {
+    animation: ai-animate-heading-{{ ai_gen_id }} {{ block.settings.heading_animation_duration }}s {{ block.settings.heading_animation_delay }}s ease-out forwards;
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }} {
+    color: {{ block.settings.text_color }};
+    font-size: {{ block.settings.text_size }}px;
+    line-height: {{ block.settings.text_line_height }};
+    margin: 0;
+    opacity: 0;
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-fade-up {
+    transform: translateY({{ block.settings.text_animation_distance }}px);
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-fade-down {
+    transform: translateY(-{{ block.settings.text_animation_distance }}px);
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-fade-left {
+    transform: translateX({{ block.settings.text_animation_distance }}px);
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-fade-right {
+    transform: translateX(-{{ block.settings.text_animation_distance }}px);
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-zoom-in {
+    transform: scale(0.8);
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-zoom-out {
+    transform: scale(1.2);
+  }
+
+  .ai-animated-content__text-{{ ai_gen_id }}.ai-animated {
+    animation: ai-animate-text-{{ ai_gen_id }} {{ block.settings.text_animation_duration }}s {{ block.settings.text_animation_delay }}s ease-out forwards;
+  }
+
+  @keyframes ai-animate-heading-{{ ai_gen_id }} {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+  }
+
+  @keyframes ai-animate-text-{{ ai_gen_id }} {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) translateX(0) scale(1);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-animated-content-{{ ai_gen_id }} {
+      padding: {{ block.settings.padding_top_mobile }}px {{ block.settings.padding_horizontal_mobile }}px {{ block.settings.padding_bottom_mobile }}px;
+    }
+
+    .ai-animated-content__heading-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size_mobile }}px;
+      margin-bottom: {{ block.settings.heading_spacing_mobile }}px;
+    }
+
+    .ai-animated-content__text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.text_size_mobile }}px;
+    }
+  }
+{% endstyle %}
+
+<animated-content-{{ ai_gen_id }}
+  class="ai-animated-content-{{ ai_gen_id }}"
+  data-heading-animation="{{ block.settings.heading_animation_type }}"
+  data-text-animation="{{ block.settings.text_animation_type }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="ai-animated-content__inner-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-animated-content__heading-{{ ai_gen_id }}">
+        {{ block.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if block.settings.text != blank %}
+      <div class="ai-animated-content__text-{{ ai_gen_id }}">
+        {{ block.settings.text }}
+      </div>
+    {% endif %}
+  </div>
+</animated-content-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class AnimatedContent{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.heading = this.querySelector('.ai-animated-content__heading-{{ ai_gen_id }}');
+        this.text = this.querySelector('.ai-animated-content__text-{{ ai_gen_id }}');
+        this.observer = null;
+      }
+
+      connectedCallback() {
+        this.setupAnimationClasses();
+        this.setupIntersectionObserver();
+      }
+
+      setupAnimationClasses() {
+        const headingAnimationType = this.dataset.headingAnimation;
+        const textAnimationType = this.dataset.textAnimation;
+
+        if (this.heading && headingAnimationType) {
+          this.heading.classList.add('ai-' + headingAnimationType);
+        }
+
+        if (this.text && textAnimationType) {
+          this.text.classList.add('ai-' + textAnimationType);
+        }
+      }
+
+      setupIntersectionObserver() {
+        const options = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.2
+        };
+
+        this.observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (this.heading) {
+                this.heading.classList.add('ai-animated');
+              }
+              if (this.text) {
+                this.text.classList.add('ai-animated');
+              }
+              this.observer.unobserve(entry.target);
+            }
+          });
+        }, options);
+
+        this.observer.observe(this);
+      }
+
+      disconnectedCallback() {
+        if (this.observer) {
+          this.observer.disconnect();
+        }
+      }
+    }
+
+    customElements.define('animated-content-{{ ai_gen_id }}', AnimatedContent{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Animated heading and text",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Welcome to our store"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Color",
+      "default": "#030302"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 16,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Mobile size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom spacing",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile bottom spacing",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Heading animation"
+    },
+    {
+      "type": "select",
+      "id": "heading_animation_type",
+      "label": "Animation type",
+      "options": [
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade right"
+        },
+        {
+          "value": "zoom-in",
+          "label": "Zoom in"
+        },
+        {
+          "value": "zoom-out",
+          "label": "Zoom out"
+        }
+      ],
+      "default": "fade-up"
+    },
+    {
+      "type": "range",
+      "id": "heading_animation_distance",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Distance",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "heading_animation_duration",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Duration",
+      "default": 0.8
+    },
+    {
+      "type": "range",
+      "id": "heading_animation_delay",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Delay",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Discover our collection of premium products crafted with care and attention to detail.</p>"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Color",
+      "default": "#030302"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "text_line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "label": "Line height",
+      "default": 1.6
+    },
+    {
+      "type": "header",
+      "content": "Text animation"
+    },
+    {
+      "type": "select",
+      "id": "text_animation_type",
+      "label": "Animation type",
+      "options": [
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade right"
+        },
+        {
+          "value": "zoom-in",
+          "label": "Zoom in"
+        },
+        {
+          "value": "zoom-out",
+          "label": "Zoom out"
+        }
+      ],
+      "default": "fade-up"
+    },
+    {
+      "type": "range",
+      "id": "text_animation_distance",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Distance",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "text_animation_duration",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Duration",
+      "default": 0.8
+    },
+    {
+      "type": "range",
+      "id": "text_animation_delay",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Delay",
+      "default": 0.2
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 400,
+      "max": 1200,
+      "step": 50,
+      "unit": "px",
+      "label": "Content width",
+      "default": 800
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile horizontal padding",
+      "default": 16
+    }
+  ],
+  "presets": [
+    {
+      "name": "Animated heading and text"
+    }
+  ]
+}
+{% endschema %}

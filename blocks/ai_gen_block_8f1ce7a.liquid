@@ -1,0 +1,859 @@
+{% doc %}
+  @prompt
+    Create a fully customizable luxury content section inspired by high-end skincare brands.
+    
+    Layout:
+    - Centered vertical layout.
+    - Heading at top, description paragraph below, button at bottom.
+    - All elements perfectly centered horizontally.
+    
+    Heading:
+    - Large serif font
+    - Uppercase
+    - Wide letter spacing
+    - Adjustable text input for the heading (merchant can change it)
+    - White or dark text depending on background (merchant selectable)
+    
+    Description text:
+    - Medium-width text box centered on page (max-width around 600–700px)
+    - Elegant sans-serif font
+    - Adjustable font size, font color, and line spacing
+    - Merchant should be able to edit the paragraph freely
+    - Text should auto-wrap cleanly with luxury spacing
+    
+    Button:
+    - Minimal outline button
+    - Rounded subtle corners
+    - Adjustable text (e.g., “Explore”)
+    - Adjustable link field
+    - Options for outline color, hover effect, and padding
+    
+    Spacing:
+    - Large top and bottom padding (merchant adjustable)
+    - Vertical spacing between heading, text, and button (merchant adjustable)
+    
+    Styling:
+    - Clean luxury aesthetic like AMRA Skincare
+    - Typography controls for heading & body text
+    - Color controls for heading, paragraph, and button
+    - Background color selectable (white, cream, black)
+    
+    Technical:
+    - Section must be fully responsive.
+    - No max-width container around the entire section; only the paragraph gets a readable width.
+    - Allow customization settings for:
+      - Heading text
+      - Heading font size and letter spacing
+      - Paragraph text
+      - Paragraph font size and color
+      - Button text, link, style, border thickness, hover color
+      - Spacing (padding top/bottom)
+      - Text alignment (center/left/right)
+      - Background color
+    
+    This section should look exactly like the screenshot: elegant serif heading, paragraph with perfect line-height, and a minimal outline button — but with full customization for every element.
+    , add animation and also i can change animation if i want to 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-luxury-content-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    padding-top: {{ block.settings.padding_top }}px;
+    padding-bottom: {{ block.settings.padding_bottom }}px;
+    width: 100%;
+  }
+
+  .ai-luxury-content__container-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    align-items: {{ block.settings.text_alignment }};
+    gap: {{ block.settings.element_spacing }}px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .ai-luxury-content__heading-{{ ai_gen_id }} {
+    font-family: {{ block.settings.heading_font.family }}, {{ block.settings.heading_font.fallback_families }};
+    font-weight: {{ block.settings.heading_font.weight }};
+    font-style: {{ block.settings.heading_font.style }};
+    font-size: {{ block.settings.heading_size }}px;
+    letter-spacing: {{ block.settings.heading_letter_spacing }}px;
+    text-transform: {{ block.settings.heading_text_transform }};
+    color: {{ block.settings.heading_color }};
+    margin: 0;
+    text-align: {{ block.settings.text_alignment }};
+    line-height: 1.2;
+  }
+
+  .ai-luxury-content__description-{{ ai_gen_id }} {
+    font-family: {{ block.settings.description_font.family }}, {{ block.settings.description_font.fallback_families }};
+    font-weight: {{ block.settings.description_font.weight }};
+    font-style: {{ block.settings.description_font.style }};
+    font-size: {{ block.settings.description_size }}px;
+    line-height: {{ block.settings.description_line_height }};
+    color: {{ block.settings.description_color }};
+    max-width: {{ block.settings.description_max_width }}px;
+    margin: 0;
+    text-align: {{ block.settings.text_alignment }};
+  }
+
+  .ai-luxury-content__button-{{ ai_gen_id }} {
+    display: inline-block;
+    font-family: {{ block.settings.button_font.family }}, {{ block.settings.button_font.fallback_families }};
+    font-weight: {{ block.settings.button_font.weight }};
+    font-style: {{ block.settings.button_font.style }};
+    font-size: {{ block.settings.button_font_size }}px;
+    color: {{ block.settings.button_text_color }};
+    background-color: {{ block.settings.button_background_color }};
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_border_color }};
+    border-radius: {{ block.settings.button_border_radius }}px;
+    padding: {{ block.settings.button_padding_vertical }}px {{ block.settings.button_padding_horizontal }}px;
+    text-decoration: none;
+    text-transform: {{ block.settings.button_text_transform }};
+    letter-spacing: {{ block.settings.button_letter_spacing }}px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .ai-luxury-content__button-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.button_hover_text_color }};
+    background-color: {{ block.settings.button_hover_background_color }};
+    border-color: {{ block.settings.button_hover_border_color }};
+  }
+
+  {% if block.settings.enable_animations %}
+    .ai-luxury-content__heading-{{ ai_gen_id }} {
+      opacity: 0;
+      animation: ai-luxury-animate-{{ ai_gen_id }}-heading {{ block.settings.animation_duration }}s ease-out forwards;
+      animation-delay: {{ block.settings.heading_delay }}s;
+    }
+
+    .ai-luxury-content__description-{{ ai_gen_id }} {
+      opacity: 0;
+      animation: ai-luxury-animate-{{ ai_gen_id }}-description {{ block.settings.animation_duration }}s ease-out forwards;
+      animation-delay: {{ block.settings.description_delay }}s;
+    }
+
+    .ai-luxury-content__button-{{ ai_gen_id }} {
+      opacity: 0;
+      animation: ai-luxury-animate-{{ ai_gen_id }}-button {{ block.settings.animation_duration }}s ease-out forwards;
+      animation-delay: {{ block.settings.button_delay }}s;
+    }
+
+    {% if block.settings.heading_animation == 'fade-up' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-heading {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    {% elsif block.settings.heading_animation == 'fade-down' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-heading {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    {% elsif block.settings.heading_animation == 'fade-left' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-heading {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    {% elsif block.settings.heading_animation == 'fade-right' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-heading {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    {% elsif block.settings.heading_animation == 'fade-in' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-heading {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    {% elsif block.settings.heading_animation == 'scale-up' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-heading {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    {% endif %}
+
+    {% if block.settings.description_animation == 'fade-up' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-description {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    {% elsif block.settings.description_animation == 'fade-down' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-description {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    {% elsif block.settings.description_animation == 'fade-left' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-description {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    {% elsif block.settings.description_animation == 'fade-right' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-description {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    {% elsif block.settings.description_animation == 'fade-in' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-description {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    {% elsif block.settings.description_animation == 'scale-up' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-description {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    {% endif %}
+
+    {% if block.settings.button_animation == 'fade-up' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-button {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    {% elsif block.settings.button_animation == 'fade-down' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-button {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    {% elsif block.settings.button_animation == 'fade-left' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-button {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    {% elsif block.settings.button_animation == 'fade-right' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-button {
+        from {
+          opacity: 0;
+          transform: translateX(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    {% elsif block.settings.button_animation == 'fade-in' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-button {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+    {% elsif block.settings.button_animation == 'scale-up' %}
+      @keyframes ai-luxury-animate-{{ ai_gen_id }}-button {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    {% endif %}
+  {% endif %}
+
+  @media screen and (max-width: 749px) {
+    .ai-luxury-content__heading-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.heading_size }}px * 0.7);
+    }
+
+    .ai-luxury-content__description-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.description_size }}px * 0.9);
+      max-width: 100%;
+    }
+
+    .ai-luxury-content__button-{{ ai_gen_id }} {
+      font-size: calc({{ block.settings.button_font_size }}px * 0.9);
+    }
+  }
+{% endstyle %}
+
+<div class="ai-luxury-content-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-luxury-content__container-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-luxury-content__heading-{{ ai_gen_id }}">
+        {{ block.settings.heading }}
+      </h2>
+    {% endif %}
+
+    {% if block.settings.description != blank %}
+      <div class="ai-luxury-content__description-{{ ai_gen_id }}">
+        {{ block.settings.description }}
+      </div>
+    {% endif %}
+
+    {% if block.settings.button_text != blank %}
+      <a
+        href="{{ block.settings.button_link }}"
+        class="ai-luxury-content__button-{{ ai_gen_id }}"
+      >
+        {{ block.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury content",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading text",
+      "default": "Discover Radiance"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Font",
+      "default": "serif"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "label": "Size",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 10,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "heading_text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Text",
+      "default": "<p>Experience the perfect harmony of nature and science with our carefully crafted formulations designed to nourish, protect, and reveal your skin's natural beauty.</p>"
+    },
+    {
+      "type": "font_picker",
+      "id": "description_font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "label": "Size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "description_line_height",
+      "min": 1,
+      "max": 2.5,
+      "step": 0.1,
+      "label": "Line height",
+      "default": 1.8
+    },
+    {
+      "type": "range",
+      "id": "description_max_width",
+      "min": 400,
+      "max": 900,
+      "step": 50,
+      "unit": "px",
+      "label": "Max width",
+      "default": 650
+    },
+    {
+      "type": "color",
+      "id": "description_color",
+      "label": "Color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Text",
+      "default": "Explore"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    },
+    {
+      "type": "font_picker",
+      "id": "button_font",
+      "label": "Font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_letter_spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Letter spacing",
+      "default": 1.5
+    },
+    {
+      "type": "select",
+      "id": "button_text_transform",
+      "label": "Text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "lowercase",
+          "label": "Lowercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 8,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Background color",
+      "default": "rgba(0,0,0,0)"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Border color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Hover text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_background_color",
+      "label": "Hover background color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Hover border color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Animations"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_animations",
+      "label": "Enable animations",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "animation_duration",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Animation duration",
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "heading_animation",
+      "label": "Heading animation",
+      "options": [
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade right"
+        },
+        {
+          "value": "fade-in",
+          "label": "Fade in"
+        },
+        {
+          "value": "scale-up",
+          "label": "Scale up"
+        }
+      ],
+      "default": "fade-up"
+    },
+    {
+      "type": "range",
+      "id": "heading_delay",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Heading delay",
+      "default": 0
+    },
+    {
+      "type": "select",
+      "id": "description_animation",
+      "label": "Description animation",
+      "options": [
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade right"
+        },
+        {
+          "value": "fade-in",
+          "label": "Fade in"
+        },
+        {
+          "value": "scale-up",
+          "label": "Scale up"
+        }
+      ],
+      "default": "fade-up"
+    },
+    {
+      "type": "range",
+      "id": "description_delay",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Description delay",
+      "default": 0.2
+    },
+    {
+      "type": "select",
+      "id": "button_animation",
+      "label": "Button animation",
+      "options": [
+        {
+          "value": "fade-up",
+          "label": "Fade up"
+        },
+        {
+          "value": "fade-down",
+          "label": "Fade down"
+        },
+        {
+          "value": "fade-left",
+          "label": "Fade left"
+        },
+        {
+          "value": "fade-right",
+          "label": "Fade right"
+        },
+        {
+          "value": "fade-in",
+          "label": "Fade in"
+        },
+        {
+          "value": "scale-up",
+          "label": "Scale up"
+        }
+      ],
+      "default": "fade-up"
+    },
+    {
+      "type": "range",
+      "id": "button_delay",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "unit": "s",
+      "label": "Button delay",
+      "default": 0.4
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Alignment",
+      "options": [
+        {
+          "value": "flex-start",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "flex-end",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "range",
+      "id": "element_spacing",
+      "min": 10,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Spacing between elements",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury content"
+    }
+  ]
+}
+{% endschema %}

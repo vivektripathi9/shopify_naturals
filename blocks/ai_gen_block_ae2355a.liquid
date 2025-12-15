@@ -1,0 +1,658 @@
+{% doc %}
+  @prompt
+    a section in which i can put 5 photos and frame should be in circle and there need to be right left button and with the cousume image i can tell what is section about with the heading at the top , i need to add name of each section and also add cool animation behind the photos , undo my last command, add animation for each image block it needs to look very cool and also add name for each images , also give me option if i want to add more images in the future
+    only 8 image container should be need and keep the image flow continue with the button repeat it both left and right buttons , buttons should be on left and right not on the bottom of the image , left and right padding of the section should be same , make this section to full , make this section to the full width from left and right , and both  left and right button should be on extreme left and right also add animation for each and every photo in this section , use different animation , change the animation make it look like something behind the images rotating like a strom , no change the animation, remove current animation and add some decent animation , need to add some description in the centre bottom of the sectoin  
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-circular-carousel-{{ ai_gen_id }} {
+    position: relative;
+    padding: 60px 0;
+    background-color: {{ block.settings.background_color }};
+    overflow: hidden;
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+  }
+
+  .ai-circular-carousel__header-{{ ai_gen_id }} {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 0 20px;
+  }
+
+  .ai-circular-carousel__title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.text_color }};
+    margin: 0;
+  }
+
+  .ai-circular-carousel__container-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+  }
+
+  .ai-circular-carousel__track-wrapper-{{ ai_gen_id }} {
+    overflow: hidden;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .ai-circular-carousel__track-{{ ai_gen_id }} {
+    display: flex;
+    gap: {{ block.settings.image_spacing }}px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ai-circular-carousel__item-{{ ai_gen_id }} {
+    flex: 0 0 {{ block.settings.image_size }}px;
+    position: relative;
+  }
+
+  .ai-circular-carousel__image-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    width: {{ block.settings.image_size }}px;
+    height: {{ block.settings.image_size }}px;
+    border-radius: 50%;
+    overflow: visible;
+  }
+
+  .ai-circular-carousel__glow-bg-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, {{ block.settings.animation_color }}40 0%, transparent 70%);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .ai-circular-carousel__item-{{ ai_gen_id }}:hover .ai-circular-carousel__glow-bg-{{ ai_gen_id }} {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+
+  .ai-circular-carousel__image-container-{{ ai_gen_id }} {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: {{ block.settings.border_width }}px solid {{ block.settings.border_color }};
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    z-index: 5;
+    transition: all 0.4s ease;
+  }
+
+  .ai-circular-carousel__item-{{ ai_gen_id }}:hover .ai-circular-carousel__image-container-{{ ai_gen_id }} {
+    transform: scale(1.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border-color: {{ block.settings.animation_color }};
+  }
+
+  .ai-circular-carousel__image-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.5s ease;
+  }
+
+  .ai-circular-carousel__item-{{ ai_gen_id }}:hover .ai-circular-carousel__image-{{ ai_gen_id }} {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+  }
+
+  .ai-circular-carousel__image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    height: 100%;
+    background-color: #f4f4f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-circular-carousel__image-placeholder-{{ ai_gen_id }} svg {
+    width: 60%;
+    height: 60%;
+    opacity: 0.3;
+  }
+
+  .ai-circular-carousel__name-{{ ai_gen_id }} {
+    text-align: center;
+    margin-top: 15px;
+    font-size: {{ block.settings.name_size }}px;
+    color: {{ block.settings.text_color }};
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+  }
+
+  .ai-circular-carousel__item-{{ ai_gen_id }}:hover .ai-circular-carousel__name-{{ ai_gen_id }} {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ai-circular-carousel__description-{{ ai_gen_id }} {
+    text-align: center;
+    margin-top: 50px;
+    padding: 0 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ai-circular-carousel__description-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.description_size }}px;
+    color: {{ block.settings.text_color }};
+    line-height: 1.6;
+  }
+
+  .ai-circular-carousel__button-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: {{ block.settings.button_color }};
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+  }
+
+  .ai-circular-carousel__button-{{ ai_gen_id }}--prev {
+    left: 20px;
+  }
+
+  .ai-circular-carousel__button-{{ ai_gen_id }}--next {
+    right: 20px;
+  }
+
+  .ai-circular-carousel__button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_color }};
+    transform: translateY(-50%) scale(1.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .ai-circular-carousel__button-{{ ai_gen_id }} svg {
+    width: 28px;
+    height: 28px;
+    stroke: {{ block.settings.button_icon_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-circular-carousel-{{ ai_gen_id }} {
+      padding: 40px 0;
+    }
+
+    .ai-circular-carousel__item-{{ ai_gen_id }} {
+      flex: 0 0 {{ block.settings.image_size | times: 0.7 }}px;
+    }
+
+    .ai-circular-carousel__image-wrapper-{{ ai_gen_id }} {
+      width: {{ block.settings.image_size | times: 0.7 }}px;
+      height: {{ block.settings.image_size | times: 0.7 }}px;
+    }
+
+    .ai-circular-carousel__title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.7 }}px;
+    }
+
+    .ai-circular-carousel__description-text-{{ ai_gen_id }} {
+      font-size: {{ block.settings.description_size | times: 0.85 }}px;
+    }
+
+    .ai-circular-carousel__button-{{ ai_gen_id }} {
+      width: 45px;
+      height: 45px;
+    }
+
+    .ai-circular-carousel__button-{{ ai_gen_id }}--prev {
+      left: 10px;
+    }
+
+    .ai-circular-carousel__button-{{ ai_gen_id }}--next {
+      right: 10px;
+    }
+
+    .ai-circular-carousel__button-{{ ai_gen_id }} svg {
+      width: 22px;
+      height: 22px;
+    }
+  }
+{% endstyle %}
+
+<circular-carousel-{{ ai_gen_id }} class="ai-circular-carousel-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-circular-carousel__header-{{ ai_gen_id }}">
+    {% if block.settings.heading != blank %}
+      <h2 class="ai-circular-carousel__title-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+    {% endif %}
+  </div>
+
+  <div class="ai-circular-carousel__container-{{ ai_gen_id }}">
+    <button
+      class="ai-circular-carousel__button-{{ ai_gen_id }} ai-circular-carousel__button-{{ ai_gen_id }}--prev"
+      data-prev
+      aria-label="Previous"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="ai-circular-carousel__track-wrapper-{{ ai_gen_id }}">
+      <div class="ai-circular-carousel__track-{{ ai_gen_id }}" data-track>
+        {% for i in (1..8) %}
+          {% liquid
+            assign image_key = 'image_' | append: i
+            assign name_key = 'image_name_' | append: i
+            assign image = block.settings[image_key]
+            assign name = block.settings[name_key]
+          %}
+
+          <div class="ai-circular-carousel__item-{{ ai_gen_id }}">
+            <div class="ai-circular-carousel__image-wrapper-{{ ai_gen_id }}">
+              <div class="ai-circular-carousel__glow-bg-{{ ai_gen_id }}"></div>
+              <div class="ai-circular-carousel__image-container-{{ ai_gen_id }}">
+                {% if image != blank %}
+                  <img
+                    src="{{ image | image_url: width: 400 }}"
+                    alt="{{ image.alt | escape }}"
+                    class="ai-circular-carousel__image-{{ ai_gen_id }}"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                  >
+                {% else %}
+                  <div class="ai-circular-carousel__image-placeholder-{{ ai_gen_id }}">
+                    {{ 'image' | placeholder_svg_tag }}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            {% if name != blank %}
+              <div class="ai-circular-carousel__name-{{ ai_gen_id }}">{{ name }}</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <button
+      class="ai-circular-carousel__button-{{ ai_gen_id }} ai-circular-carousel__button-{{ ai_gen_id }}--next"
+      data-next
+      aria-label="Next"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  {% if block.settings.description != blank %}
+    <div class="ai-circular-carousel__description-{{ ai_gen_id }}">
+      <div class="ai-circular-carousel__description-text-{{ ai_gen_id }}">
+        {{ block.settings.description }}
+      </div>
+    </div>
+  {% endif %}
+</circular-carousel-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class CircularCarousel{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentIndex = 0;
+        this.itemWidth = {{ block.settings.image_size }} + {{ block.settings.image_spacing }};
+        this.totalItems = 8;
+      }
+
+      connectedCallback() {
+        this.track = this.querySelector('[data-track]');
+        this.prevButton = this.querySelector('[data-prev]');
+        this.nextButton = this.querySelector('[data-next]');
+
+        if (window.innerWidth <= 749) {
+          this.itemWidth = ({{ block.settings.image_size }} * 0.7) + {{ block.settings.image_spacing }};
+        }
+
+        this.cloneItems();
+        this.setupEventListeners();
+        this.updatePosition(false);
+      }
+
+      cloneItems() {
+        const items = Array.from(this.track.children);
+        items.forEach(item => {
+          const clone = item.cloneNode(true);
+          this.track.appendChild(clone);
+        });
+        items.forEach(item => {
+          const clone = item.cloneNode(true);
+          this.track.insertBefore(clone, this.track.firstChild);
+        });
+        this.currentIndex = this.totalItems;
+      }
+
+      setupEventListeners() {
+        this.prevButton.addEventListener('click', () => this.prev());
+        this.nextButton.addEventListener('click', () => this.next());
+
+        this.track.addEventListener('transitionend', () => {
+          if (this.currentIndex >= this.totalItems * 2) {
+            this.currentIndex = this.totalItems;
+            this.updatePosition(false);
+          } else if (this.currentIndex <= 0) {
+            this.currentIndex = this.totalItems;
+            this.updatePosition(false);
+          }
+        });
+      }
+
+      updatePosition(animate = true) {
+        if (animate) {
+          this.track.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
+        } else {
+          this.track.style.transition = 'none';
+        }
+        const offset = -this.currentIndex * this.itemWidth;
+        this.track.style.transform = `translateX(${offset}px)`;
+      }
+
+      next() {
+        this.currentIndex++;
+        this.updatePosition(true);
+      }
+
+      prev() {
+        this.currentIndex--;
+        this.updatePosition(true);
+      }
+    }
+
+    customElements.define('circular-carousel-{{ ai_gen_id }}', CircularCarousel{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Circular image carousel",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Our Collection"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Description"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Explore our curated collection of premium products designed to enhance your lifestyle.</p>"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "range",
+      "id": "image_size",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Image size",
+      "default": 200
+    },
+    {
+      "type": "range",
+      "id": "image_spacing",
+      "min": 10,
+      "max": 50,
+      "step": 5,
+      "unit": "px",
+      "label": "Image spacing",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "border_width",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 3
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#030302"
+    },
+    {
+      "type": "range",
+      "id": "name_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Name size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_1",
+      "label": "Name",
+      "default": "Item 1"
+    },
+    {
+      "type": "header",
+      "content": "Image 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_2",
+      "label": "Name",
+      "default": "Item 2"
+    },
+    {
+      "type": "header",
+      "content": "Image 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_3",
+      "label": "Name",
+      "default": "Item 3"
+    },
+    {
+      "type": "header",
+      "content": "Image 4"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_4",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_4",
+      "label": "Name",
+      "default": "Item 4"
+    },
+    {
+      "type": "header",
+      "content": "Image 5"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_5",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_5",
+      "label": "Name",
+      "default": "Item 5"
+    },
+    {
+      "type": "header",
+      "content": "Image 6"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_6",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_6",
+      "label": "Name",
+      "default": "Item 6"
+    },
+    {
+      "type": "header",
+      "content": "Image 7"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_7",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_7",
+      "label": "Name",
+      "default": "Item 7"
+    },
+    {
+      "type": "header",
+      "content": "Image 8"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_8",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_name_8",
+      "label": "Name",
+      "default": "Item 8"
+    },
+    {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
+      "type": "color",
+      "id": "animation_color",
+      "label": "Glow color",
+      "default": "#030302"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color",
+      "default": "#030302"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_color",
+      "label": "Button hover color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_icon_color",
+      "label": "Button icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#030302"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Circular image carousel"
+    }
+  ]
+}
+{% endschema %}

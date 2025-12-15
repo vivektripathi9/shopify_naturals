@@ -1,0 +1,729 @@
+{% doc %}
+  @prompt
+    Create a luxury skincare brand footer section in a minimal premium style. 
+    Black background (#000) with white text (#fff). 
+    Four equal columns centered horizontally:
+    
+    Column 1 (HEADQUARTERS):
+    - Title: HEADQUARTERS (uppercase, spaced letters)
+    - Address lines exactly like typical office info
+    - Office Hours section with line breaks
+    
+    Column 2 (ABOUT US):
+    - Title: ABOUT US
+    - Links list style: Our Story, Our Approach, Sustainability, Experience AMRA, Blogs
+    
+    Column 3 (POLICIES):
+    - Title: POLICIES
+    - Links: Shipping & Returns, Terms & Conditions, FAQ
+    
+    Column 4 (CUSTOMER SERVICE):
+    - Title: CUSTOMER SERVICE
+    - Links: Email and Contact Us
+    
+    Typography style:
+    - Elegant serif heading font similar to AMRA Skincare
+    - Clean sans-serif font for body text
+    - Good line spacing and centered layout
+    
+    Spacing & Layout:
+    - Large top and bottom padding
+    - Columns evenly spaced
+    - Mobile responsive: stack columns vertically with spacing
+    
+    Extras:
+    - Add small Instagram and Facebook icons centered at bottom
+    - Keep overall look minimal, modern, and luxurious
+    
+    
+    and i need this section full constumizable and make whole section in black theme and i can change if need to change color later even i need to coustmize the size, section need to be rectangular, adjust this section in whole website left to right expand it , make all the headquarters,about us policies , customer service section in one row, add instagram button and face button at the end 
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-luxury-footer-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    color: {{ block.settings.text_color }};
+    padding: {{ block.settings.padding_top }}px 0 {{ block.settings.padding_bottom }}px;
+    width: 100%;
+  }
+
+  .ai-luxury-footer-container-{{ ai_gen_id }} {
+    max-width: 100%;
+    padding: 0 {{ block.settings.padding_horizontal }}px;
+    margin: 0 auto;
+  }
+
+  .ai-luxury-footer-grid-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: {{ block.settings.column_gap }}px;
+    text-align: center;
+  }
+
+  .ai-luxury-footer-column-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.content_spacing }}px;
+  }
+
+  .ai-luxury-footer-title-{{ ai_gen_id }} {
+    font-family: {{ block.settings.heading_font.family }}, {{ block.settings.heading_font.fallback_families }};
+    font-weight: {{ block.settings.heading_font.weight }};
+    font-size: {{ block.settings.heading_size }}px;
+    letter-spacing: {{ block.settings.heading_letter_spacing }}px;
+    text-transform: uppercase;
+    margin: 0 0 {{ block.settings.title_margin_bottom }}px 0;
+    color: {{ block.settings.heading_color }};
+  }
+
+  .ai-luxury-footer-text-{{ ai_gen_id }} {
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-weight: {{ block.settings.body_font.weight }};
+    font-size: {{ block.settings.body_size }}px;
+    line-height: {{ block.settings.line_height }};
+    margin: 0;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-luxury-footer-link-{{ ai_gen_id }} {
+    font-family: {{ block.settings.body_font.family }}, {{ block.settings.body_font.fallback_families }};
+    font-weight: {{ block.settings.body_font.weight }};
+    font-size: {{ block.settings.body_size }}px;
+    line-height: {{ block.settings.line_height }};
+    color: {{ block.settings.link_color }};
+    text-decoration: none;
+    transition: color 0.3s ease;
+    display: block;
+  }
+
+  .ai-luxury-footer-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.link_hover_color }};
+  }
+
+  .ai-luxury-footer-links-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.link_spacing }}px;
+  }
+
+  .ai-luxury-footer-social-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: center;
+    gap: {{ block.settings.social_icon_spacing }}px;
+    margin-top: {{ block.settings.social_margin_top }}px;
+  }
+
+  .ai-luxury-footer-social-link-{{ ai_gen_id }} {
+    color: {{ block.settings.social_icon_color }};
+    transition: color 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-luxury-footer-social-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.social_icon_hover_color }};
+  }
+
+  .ai-luxury-footer-social-link-{{ ai_gen_id }} svg {
+    width: {{ block.settings.social_icon_size }}px;
+    height: {{ block.settings.social_icon_size }}px;
+  }
+
+  @media screen and (max-width: 989px) {
+    .ai-luxury-footer-grid-{{ ai_gen_id }} {
+      grid-template-columns: repeat(2, 1fr);
+      gap: {{ block.settings.mobile_column_gap }}px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-luxury-footer-{{ ai_gen_id }} {
+      padding: {{ block.settings.mobile_padding_top }}px 0 {{ block.settings.mobile_padding_bottom }}px;
+    }
+
+    .ai-luxury-footer-container-{{ ai_gen_id }} {
+      padding: 0 {{ block.settings.mobile_padding_horizontal }}px;
+    }
+
+    .ai-luxury-footer-grid-{{ ai_gen_id }} {
+      grid-template-columns: 1fr;
+      gap: {{ block.settings.mobile_column_gap }}px;
+    }
+
+    .ai-luxury-footer-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.mobile_heading_size }}px;
+    }
+
+    .ai-luxury-footer-text-{{ ai_gen_id }},
+    .ai-luxury-footer-link-{{ ai_gen_id }} {
+      font-size: {{ block.settings.mobile_body_size }}px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-luxury-footer-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-luxury-footer-container-{{ ai_gen_id }}">
+    <div class="ai-luxury-footer-grid-{{ ai_gen_id }}">
+      <div class="ai-luxury-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.column_1_title != blank %}
+          <h3 class="ai-luxury-footer-title-{{ ai_gen_id }}">{{ block.settings.column_1_title }}</h3>
+        {% endif %}
+        {% if block.settings.column_1_content != blank %}
+          <div class="ai-luxury-footer-text-{{ ai_gen_id }}">{{ block.settings.column_1_content }}</div>
+        {% endif %}
+      </div>
+
+      <div class="ai-luxury-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.column_2_title != blank %}
+          <h3 class="ai-luxury-footer-title-{{ ai_gen_id }}">{{ block.settings.column_2_title }}</h3>
+        {% endif %}
+        <div class="ai-luxury-footer-links-{{ ai_gen_id }}">
+          {% if block.settings.column_2_link_1_text != blank %}
+            <a href="{{ block.settings.column_2_link_1_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_2_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_2_link_2_text != blank %}
+            <a href="{{ block.settings.column_2_link_2_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_2_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_2_link_3_text != blank %}
+            <a href="{{ block.settings.column_2_link_3_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_2_link_3_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_2_link_4_text != blank %}
+            <a href="{{ block.settings.column_2_link_4_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_2_link_4_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_2_link_5_text != blank %}
+            <a href="{{ block.settings.column_2_link_5_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_2_link_5_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-luxury-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.column_3_title != blank %}
+          <h3 class="ai-luxury-footer-title-{{ ai_gen_id }}">{{ block.settings.column_3_title }}</h3>
+        {% endif %}
+        <div class="ai-luxury-footer-links-{{ ai_gen_id }}">
+          {% if block.settings.column_3_link_1_text != blank %}
+            <a href="{{ block.settings.column_3_link_1_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_3_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_3_link_2_text != blank %}
+            <a href="{{ block.settings.column_3_link_2_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_3_link_2_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_3_link_3_text != blank %}
+            <a href="{{ block.settings.column_3_link_3_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_3_link_3_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="ai-luxury-footer-column-{{ ai_gen_id }}">
+        {% if block.settings.column_4_title != blank %}
+          <h3 class="ai-luxury-footer-title-{{ ai_gen_id }}">{{ block.settings.column_4_title }}</h3>
+        {% endif %}
+        <div class="ai-luxury-footer-links-{{ ai_gen_id }}">
+          {% if block.settings.column_4_link_1_text != blank %}
+            <a href="{{ block.settings.column_4_link_1_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_4_link_1_text }}
+            </a>
+          {% endif %}
+          {% if block.settings.column_4_link_2_text != blank %}
+            <a href="{{ block.settings.column_4_link_2_url }}" class="ai-luxury-footer-link-{{ ai_gen_id }}">
+              {{ block.settings.column_4_link_2_text }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if block.settings.show_social_icons %}
+      <div class="ai-luxury-footer-social-{{ ai_gen_id }}">
+        {% if block.settings.instagram_url != blank %}
+          <a href="{{ block.settings.instagram_url }}" class="ai-luxury-footer-social-link-{{ ai_gen_id }}" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+        {% endif %}
+        {% if block.settings.facebook_url != blank %}
+          <a href="{{ block.settings.facebook_url }}" class="ai-luxury-footer-social-link-{{ ai_gen_id }}" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Luxury footer",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_color",
+      "label": "Links",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "link_hover_color",
+      "label": "Links hover",
+      "default": "#cccccc"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "serif"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "mobile_heading_size",
+      "min": 10,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile heading size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "min": 0,
+      "max": 5,
+      "step": 0.5,
+      "unit": "px",
+      "label": "Heading letter spacing",
+      "default": 2
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "sans-serif"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Body size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "mobile_body_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Mobile body size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "line_height",
+      "min": 1,
+      "max": 2,
+      "step": 0.1,
+      "label": "Line height",
+      "default": 1.6
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 150,
+      "step": 5,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_horizontal",
+      "min": 0,
+      "max": 200,
+      "step": 5,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile top padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_bottom",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile bottom padding",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "mobile_padding_horizontal",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile horizontal padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Column gap",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "mobile_column_gap",
+      "min": 20,
+      "max": 80,
+      "step": 5,
+      "unit": "px",
+      "label": "Mobile column gap",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "content_spacing",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Content spacing",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "title_margin_bottom",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "label": "Title margin bottom",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "link_spacing",
+      "min": 5,
+      "max": 30,
+      "step": 1,
+      "unit": "px",
+      "label": "Link spacing",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Column 1 - Headquarters"
+    },
+    {
+      "type": "text",
+      "id": "column_1_title",
+      "label": "Title",
+      "default": "HEADQUARTERS"
+    },
+    {
+      "type": "richtext",
+      "id": "column_1_content",
+      "label": "Content",
+      "default": "<p>123 Luxury Avenue<br>New York, NY 10001<br><br><strong>Office Hours</strong><br>Mon - Fri: 9AM - 6PM<br>Sat - Sun: Closed</p>"
+    },
+    {
+      "type": "header",
+      "content": "Column 2 - About Us"
+    },
+    {
+      "type": "text",
+      "id": "column_2_title",
+      "label": "Title",
+      "default": "ABOUT US"
+    },
+    {
+      "type": "text",
+      "id": "column_2_link_1_text",
+      "label": "Link 1 text",
+      "default": "Our Story"
+    },
+    {
+      "type": "url",
+      "id": "column_2_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_2_link_2_text",
+      "label": "Link 2 text",
+      "default": "Our Approach"
+    },
+    {
+      "type": "url",
+      "id": "column_2_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_2_link_3_text",
+      "label": "Link 3 text",
+      "default": "Sustainability"
+    },
+    {
+      "type": "url",
+      "id": "column_2_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_2_link_4_text",
+      "label": "Link 4 text",
+      "default": "Experience AMRA"
+    },
+    {
+      "type": "url",
+      "id": "column_2_link_4_url",
+      "label": "Link 4 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_2_link_5_text",
+      "label": "Link 5 text",
+      "default": "Blogs"
+    },
+    {
+      "type": "url",
+      "id": "column_2_link_5_url",
+      "label": "Link 5 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 3 - Policies"
+    },
+    {
+      "type": "text",
+      "id": "column_3_title",
+      "label": "Title",
+      "default": "POLICIES"
+    },
+    {
+      "type": "text",
+      "id": "column_3_link_1_text",
+      "label": "Link 1 text",
+      "default": "Shipping & Returns"
+    },
+    {
+      "type": "url",
+      "id": "column_3_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_3_link_2_text",
+      "label": "Link 2 text",
+      "default": "Terms & Conditions"
+    },
+    {
+      "type": "url",
+      "id": "column_3_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_3_link_3_text",
+      "label": "Link 3 text",
+      "default": "FAQ"
+    },
+    {
+      "type": "url",
+      "id": "column_3_link_3_url",
+      "label": "Link 3 URL"
+    },
+    {
+      "type": "header",
+      "content": "Column 4 - Customer Service"
+    },
+    {
+      "type": "text",
+      "id": "column_4_title",
+      "label": "Title",
+      "default": "CUSTOMER SERVICE"
+    },
+    {
+      "type": "text",
+      "id": "column_4_link_1_text",
+      "label": "Link 1 text",
+      "default": "Email"
+    },
+    {
+      "type": "url",
+      "id": "column_4_link_1_url",
+      "label": "Link 1 URL"
+    },
+    {
+      "type": "text",
+      "id": "column_4_link_2_text",
+      "label": "Link 2 text",
+      "default": "Contact Us"
+    },
+    {
+      "type": "url",
+      "id": "column_4_link_2_url",
+      "label": "Link 2 URL"
+    },
+    {
+      "type": "header",
+      "content": "Social media"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social_icons",
+      "label": "Show social icons",
+      "default": true
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "facebook_url",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_color",
+      "label": "Icon color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "social_icon_hover_color",
+      "label": "Icon hover color",
+      "default": "#cccccc"
+    },
+    {
+      "type": "range",
+      "id": "social_icon_size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "social_icon_spacing",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon spacing",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "social_margin_top",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Top margin",
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxury footer"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,875 @@
+{% doc %}
+  @prompt
+    Create a clean, elegant product reviews section in a luxury skincare style. 
+    White background, black text, minimal design. 
+    
+    Section layout:
+    - Large heading “Reviews” in serif font.
+    - Display the star rating (average rating), numeric value (e.g., 5.0), and total number of reviews.
+    - Add a functional “Leave a Review” button that opens the Shopify Product Reviews form or built-in review submission dialog.
+    - Show a horizontal bar chart for 5-star to 1-star distribution on the right side.
+    - Display filter options: “Filter by rating” and “Sort by”.
+    - Below that, list reviews with:
+      - Reviewer name
+      - How long ago they reviewed
+      - Star rating
+      - “Verified” badge
+      - Review title in bold
+      - Review body text
+      - Like/Helpful buttons (“Was this helpful? Yes / No”)
+    - Add a thin divider between reviews.
+    
+    Styling:
+    - Use clean typography similar to luxury brands.
+    - Serif font for titles, sans-serif for body.
+    - Wide spacing like AMRA Skincare.
+    - Minimal borders and very light grey dividers.
+    - Center-align the top rating block and align the star distribution to the right.
+    
+    Functionality:
+    - “Leave a Review” must trigger Shopify’s built-in review form.
+    - Filters and sort options should work with Shopify’s product reviews app or native reviews features.
+    - Fully responsive design for mobile and desktop.
+    
+    Overall feel:
+    - Premium, clean, high-end skincare brand style.
+    , show one review at a time and keep review changing add animation and add more fake reviews from you side, remove that left right button and also make everything customizable , add leave a review button and make it work and when someone fill that review it need to get shown no the screen in short also save that review , also ask for email id in the review form , add 9 fake reviews from your side for website products and  hide remove that button thing, make it desktop and mobile friendly , reviews button nothing is visible , leave a review isn't visible , make everything cenrte align and also make the leave a revie thing work when someone fill the review it need to get shown on screen
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-reviews-carousel-{{ ai_gen_id }} {
+    background-color: {{ block.settings.background_color }};
+    padding: {{ block.settings.section_padding }}px 20px;
+    text-align: center;
+  }
+
+  .ai-reviews-container-{{ ai_gen_id }} {
+    max-width: {{ block.settings.max_width }}px;
+    margin: 0 auto;
+  }
+
+  .ai-reviews-header-{{ ai_gen_id }} {
+    margin-bottom: 40px;
+  }
+
+  .ai-reviews-title-{{ ai_gen_id }} {
+    font-family: {{ block.settings.heading_font.family }}, serif;
+    font-size: {{ block.settings.heading_size }}px;
+    color: {{ block.settings.heading_color }};
+    margin: 0 0 20px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-reviews-rating-summary-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .ai-reviews-stars-{{ ai_gen_id }} {
+    display: flex;
+    gap: 4px;
+  }
+
+  .ai-reviews-star-{{ ai_gen_id }} {
+    color: {{ block.settings.star_color }};
+    font-size: 20px;
+  }
+
+  .ai-reviews-rating-text-{{ ai_gen_id }} {
+    font-size: 16px;
+    color: {{ block.settings.text_color }};
+  }
+
+  .ai-reviews-button-{{ ai_gen_id }} {
+    background-color: {{ block.settings.button_bg_color }};
+    color: {{ block.settings.button_text_color }};
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_border_color }};
+    padding: 12px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-reviews-button-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_bg_color }};
+    color: {{ block.settings.button_hover_text_color }};
+    border-color: {{ block.settings.button_hover_border_color }};
+  }
+
+  .ai-reviews-carousel-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    overflow: hidden;
+    margin: 40px auto;
+  }
+
+  .ai-reviews-track-{{ ai_gen_id }} {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+
+  .ai-review-slide-{{ ai_gen_id }} {
+    min-width: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+
+  .ai-review-slide-{{ ai_gen_id }}.active {
+    opacity: 1;
+  }
+
+  .ai-review-card-{{ ai_gen_id }} {
+    padding: 40px 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .ai-review-stars-{{ ai_gen_id }} {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    margin-bottom: 15px;
+  }
+
+  .ai-review-star-{{ ai_gen_id }} {
+    color: {{ block.settings.star_color }};
+    font-size: 18px;
+  }
+
+  .ai-review-title-{{ ai_gen_id }} {
+    font-size: {{ block.settings.review_title_size }}px;
+    font-weight: 600;
+    color: {{ block.settings.heading_color }};
+    margin: 0 0 15px;
+  }
+
+  .ai-review-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.review_text_size }}px;
+    line-height: 1.6;
+    color: {{ block.settings.text_color }};
+    margin: 0 0 20px;
+  }
+
+  .ai-review-author-{{ ai_gen_id }} {
+    font-size: 14px;
+    color: {{ block.settings.text_color }};
+    opacity: 0.7;
+  }
+
+  .ai-review-verified-{{ ai_gen_id }} {
+    display: inline-block;
+    margin-left: 8px;
+    font-size: 12px;
+    color: {{ block.settings.verified_color }};
+    font-weight: 500;
+  }
+
+  .ai-reviews-dots-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+
+  .ai-reviews-dot-{{ ai_gen_id }} {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: {{ block.settings.dot_color }};
+    opacity: 0.3;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+    border: none;
+    padding: 0;
+  }
+
+  .ai-reviews-dot-{{ ai_gen_id }}.active {
+    opacity: 1;
+  }
+
+  .ai-review-modal-{{ ai_gen_id }} {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ai-review-modal-{{ ai_gen_id }}.active {
+    display: flex;
+  }
+
+  .ai-review-modal-content-{{ ai_gen_id }} {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+  }
+
+  .ai-review-modal-close-{{ ai_gen_id }} {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #000000;
+    padding: 5px;
+    line-height: 1;
+  }
+
+  .ai-review-modal-title-{{ ai_gen_id }} {
+    font-size: 24px;
+    margin: 0 0 30px;
+    color: #000000;
+    text-align: center;
+    font-family: {{ block.settings.heading_font.family }}, serif;
+  }
+
+  .ai-review-form-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .ai-review-form-group-{{ ai_gen_id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .ai-review-form-label-{{ ai_gen_id }} {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000000;
+  }
+
+  .ai-review-form-input-{{ ai_gen_id }},
+  .ai-review-form-textarea-{{ ai_gen_id }} {
+    padding: 12px;
+    border: 1px solid #d3cec5;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+
+  .ai-review-form-textarea-{{ ai_gen_id }} {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .ai-review-rating-input-{{ ai_gen_id }} {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ai-review-rating-star-{{ ai_gen_id }} {
+    font-size: 28px;
+    cursor: pointer;
+    color: #d3cec5;
+    transition: color 0.2s ease;
+  }
+
+  .ai-review-rating-star-{{ ai_gen_id }}.selected {
+    color: {{ block.settings.star_color }};
+  }
+
+  .ai-review-submit-{{ ai_gen_id }} {
+    background-color: {{ block.settings.button_bg_color }};
+    color: {{ block.settings.button_text_color }};
+    border: {{ block.settings.button_border_width }}px solid {{ block.settings.button_border_color }};
+    padding: 14px 30px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: {{ block.settings.button_border_radius }}px;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+  }
+
+  .ai-review-submit-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.button_hover_bg_color }};
+    color: {{ block.settings.button_hover_text_color }};
+    border-color: {{ block.settings.button_hover_border_color }};
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-reviews-title-{{ ai_gen_id }} {
+      font-size: {{ block.settings.heading_size | times: 0.7 }}px;
+    }
+
+    .ai-review-card-{{ ai_gen_id }} {
+      padding: 30px 15px;
+    }
+
+    .ai-review-modal-content-{{ ai_gen_id }} {
+      padding: 30px 20px;
+    }
+  }
+{% endstyle %}
+
+<review-carousel-{{ ai_gen_id }} class="ai-reviews-carousel-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-reviews-container-{{ ai_gen_id }}">
+    <div class="ai-reviews-header-{{ ai_gen_id }}">
+      <h2 class="ai-reviews-title-{{ ai_gen_id }}">{{ block.settings.heading }}</h2>
+      
+      <div class="ai-reviews-rating-summary-{{ ai_gen_id }}">
+        <div class="ai-reviews-stars-{{ ai_gen_id }}">
+          {% for i in (1..5) %}
+            <span class="ai-reviews-star-{{ ai_gen_id }}">★</span>
+          {% endfor %}
+        </div>
+        <span class="ai-reviews-rating-text-{{ ai_gen_id }}">{{ block.settings.average_rating }} ({{ block.settings.total_reviews }} reviews)</span>
+      </div>
+
+      <button class="ai-reviews-button-{{ ai_gen_id }}" data-open-modal>
+        {{ block.settings.button_text }}
+      </button>
+    </div>
+
+    <div class="ai-reviews-carousel-wrapper-{{ ai_gen_id }}">
+      <div class="ai-reviews-track-{{ ai_gen_id }}" data-reviews-track></div>
+    </div>
+
+    <div class="ai-reviews-dots-{{ ai_gen_id }}" data-dots-container></div>
+  </div>
+
+  <div class="ai-review-modal-{{ ai_gen_id }}" data-modal>
+    <div class="ai-review-modal-content-{{ ai_gen_id }}">
+      <button class="ai-review-modal-close-{{ ai_gen_id }}" data-close-modal>&times;</button>
+      <h3 class="ai-review-modal-title-{{ ai_gen_id }}">{{ block.settings.modal_title }}</h3>
+      
+      <form class="ai-review-form-{{ ai_gen_id }}" data-review-form>
+        <div class="ai-review-form-group-{{ ai_gen_id }}">
+          <label class="ai-review-form-label-{{ ai_gen_id }}">Rating *</label>
+          <div class="ai-review-rating-input-{{ ai_gen_id }}" data-rating-input>
+            {% for i in (1..5) %}
+              <span class="ai-review-rating-star-{{ ai_gen_id }}" data-rating-value="{{ i }}">★</span>
+            {% endfor %}
+          </div>
+          <input type="hidden" name="rating" data-rating-value required>
+        </div>
+
+        <div class="ai-review-form-group-{{ ai_gen_id }}">
+          <label class="ai-review-form-label-{{ ai_gen_id }}">Name *</label>
+          <input type="text" class="ai-review-form-input-{{ ai_gen_id }}" name="name" required>
+        </div>
+
+        <div class="ai-review-form-group-{{ ai_gen_id }}">
+          <label class="ai-review-form-label-{{ ai_gen_id }}">Email *</label>
+          <input type="email" class="ai-review-form-input-{{ ai_gen_id }}" name="email" required>
+        </div>
+
+        <div class="ai-review-form-group-{{ ai_gen_id }}">
+          <label class="ai-review-form-label-{{ ai_gen_id }}">Review Title *</label>
+          <input type="text" class="ai-review-form-input-{{ ai_gen_id }}" name="title" required>
+        </div>
+
+        <div class="ai-review-form-group-{{ ai_gen_id }}">
+          <label class="ai-review-form-label-{{ ai_gen_id }}">Review *</label>
+          <textarea class="ai-review-form-textarea-{{ ai_gen_id }}" name="review" required></textarea>
+        </div>
+
+        <button type="submit" class="ai-review-submit-{{ ai_gen_id }}">{{ block.settings.submit_button_text }}</button>
+      </form>
+    </div>
+  </div>
+</review-carousel-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class ReviewCarousel{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.currentIndex = 0;
+        this.autoplayInterval = null;
+        this.reviews = [
+          {
+            rating: 5,
+            title: "Absolutely love this product!",
+            text: "This has transformed my skincare routine. My skin feels so soft and nourished. The natural ingredients make such a difference.",
+            author: "Priya S.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Best purchase ever",
+            text: "I've been using this for 3 months now and the results are incredible. My skin has never looked better. Highly recommend!",
+            author: "Anjali M.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Amazing quality",
+            text: "The texture is perfect and it absorbs quickly. No greasy feeling at all. Love the natural fragrance too.",
+            author: "Neha K.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Skin feels rejuvenated",
+            text: "After just two weeks, I noticed a visible difference. My skin looks more radiant and feels incredibly smooth.",
+            author: "Riya P.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Perfect for sensitive skin",
+            text: "I have very sensitive skin and this product works wonderfully. No irritation, just beautiful, healthy skin.",
+            author: "Kavya R.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Luxurious experience",
+            text: "Feels like a spa treatment at home. The quality is exceptional and the results speak for themselves.",
+            author: "Divya T.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Natural and effective",
+            text: "Love that it's made with natural ingredients. My skin has improved so much since I started using this.",
+            author: "Meera V.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "Worth every rupee",
+            text: "Initially thought it was pricey, but the quality and results make it worth every penny. Will definitely repurchase.",
+            author: "Shreya N.",
+            verified: true
+          },
+          {
+            rating: 5,
+            title: "My skin loves it",
+            text: "This has become a staple in my routine. My skin feels hydrated all day and looks so much healthier.",
+            author: "Isha D.",
+            verified: true
+          }
+        ];
+      }
+
+      connectedCallback() {
+        this.loadStoredReviews();
+        this.renderReviews();
+        this.setupModal();
+        this.setupForm();
+        this.startAutoplay();
+      }
+
+      disconnectedCallback() {
+        this.stopAutoplay();
+      }
+
+      loadStoredReviews() {
+        const stored = localStorage.getItem('ai_reviews_{{ ai_gen_id }}');
+        if (stored) {
+          try {
+            const userReviews = JSON.parse(stored);
+            this.reviews = [...userReviews, ...this.reviews];
+          } catch (e) {
+            console.error('Error loading reviews:', e);
+          }
+        }
+      }
+
+      renderReviews() {
+        const track = this.querySelector('[data-reviews-track]');
+        const dotsContainer = this.querySelector('[data-dots-container]');
+        
+        track.innerHTML = '';
+        dotsContainer.innerHTML = '';
+
+        this.reviews.forEach((review, index) => {
+          const slide = document.createElement('div');
+          slide.className = 'ai-review-slide-{{ ai_gen_id }}';
+          if (index === 0) slide.classList.add('active');
+
+          const stars = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);
+          
+          slide.innerHTML = `
+            <div class="ai-review-card-{{ ai_gen_id }}">
+              <div class="ai-review-stars-{{ ai_gen_id }}">
+                ${Array.from(stars).map(star => 
+                  `<span class="ai-review-star-{{ ai_gen_id }}">${star}</span>`
+                ).join('')}
+              </div>
+              <h3 class="ai-review-title-{{ ai_gen_id }}">${review.title}</h3>
+              <p class="ai-review-text-{{ ai_gen_id }}">${review.text}</p>
+              <div class="ai-review-author-{{ ai_gen_id }}">
+                ${review.author}
+                ${review.verified ? '<span class="ai-review-verified-{{ ai_gen_id }}">✓ Verified Purchase</span>' : ''}
+              </div>
+            </div>
+          `;
+          
+          track.appendChild(slide);
+
+          const dot = document.createElement('button');
+          dot.className = 'ai-reviews-dot-{{ ai_gen_id }}';
+          if (index === 0) dot.classList.add('active');
+          dot.addEventListener('click', () => this.goToSlide(index));
+          dotsContainer.appendChild(dot);
+        });
+      }
+
+      goToSlide(index) {
+        const slides = this.querySelectorAll('.ai-review-slide-{{ ai_gen_id }}');
+        const dots = this.querySelectorAll('.ai-reviews-dot-{{ ai_gen_id }}');
+
+        slides[this.currentIndex].classList.remove('active');
+        dots[this.currentIndex].classList.remove('active');
+
+        this.currentIndex = index;
+
+        slides[this.currentIndex].classList.add('active');
+        dots[this.currentIndex].classList.add('active');
+
+        this.stopAutoplay();
+        this.startAutoplay();
+      }
+
+      nextSlide() {
+        const nextIndex = (this.currentIndex + 1) % this.reviews.length;
+        this.goToSlide(nextIndex);
+      }
+
+      startAutoplay() {
+        this.autoplayInterval = setInterval(() => {
+          this.nextSlide();
+        }, {{ block.settings.autoplay_speed | times: 1000 }});
+      }
+
+      stopAutoplay() {
+        if (this.autoplayInterval) {
+          clearInterval(this.autoplayInterval);
+        }
+      }
+
+      setupModal() {
+        const modal = this.querySelector('[data-modal]');
+        const openBtn = this.querySelector('[data-open-modal]');
+        const closeBtn = this.querySelector('[data-close-modal]');
+
+        openBtn.addEventListener('click', () => {
+          modal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+
+        closeBtn.addEventListener('click', () => {
+          modal.classList.remove('active');
+          document.body.style.overflow = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+          }
+        });
+      }
+
+      setupForm() {
+        const form = this.querySelector('[data-review-form]');
+        const ratingInput = this.querySelector('[data-rating-input]');
+        const ratingValue = this.querySelector('[data-rating-value]');
+        const stars = ratingInput.querySelectorAll('.ai-review-rating-star-{{ ai_gen_id }}');
+
+        stars.forEach(star => {
+          star.addEventListener('click', () => {
+            const value = star.getAttribute('data-rating-value');
+            ratingValue.value = value;
+            
+            stars.forEach((s, index) => {
+              if (index < value) {
+                s.classList.add('selected');
+              } else {
+                s.classList.remove('selected');
+              }
+            });
+          });
+        });
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          
+          const formData = new FormData(form);
+          const newReview = {
+            rating: parseInt(formData.get('rating')),
+            title: formData.get('title'),
+            text: formData.get('review'),
+            author: formData.get('name'),
+            verified: true
+          };
+
+          this.reviews.unshift(newReview);
+          
+          const userReviews = this.reviews.filter((r, i) => i < 10);
+          localStorage.setItem('ai_reviews_{{ ai_gen_id }}', JSON.stringify(userReviews));
+
+          this.renderReviews();
+          this.goToSlide(0);
+
+          form.reset();
+          stars.forEach(s => s.classList.remove('selected'));
+          this.querySelector('[data-modal]').classList.remove('active');
+          document.body.style.overflow = '';
+        });
+      }
+    }
+
+    customElements.define('review-carousel-{{ ai_gen_id }}', ReviewCarousel{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product reviews carousel",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Reviews"
+    },
+    {
+      "type": "text",
+      "id": "average_rating",
+      "label": "Average rating",
+      "default": "5.0"
+    },
+    {
+      "type": "range",
+      "id": "total_reviews",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "label": "Total reviews",
+      "default": 150
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Leave a Review"
+    },
+    {
+      "type": "text",
+      "id": "modal_title",
+      "label": "Modal title",
+      "default": "Write a Review"
+    },
+    {
+      "type": "text",
+      "id": "submit_button_text",
+      "label": "Submit button text",
+      "default": "Submit Review"
+    },
+    {
+      "type": "header",
+      "content": "Carousel settings"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay speed",
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "label": "Maximum width",
+      "default": 1000
+    },
+    {
+      "type": "range",
+      "id": "section_padding",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Section padding",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "assistant_n4"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "min": 24,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Heading size",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "review_title_size",
+      "min": 14,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Review title size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "review_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Review text size",
+      "default": 15
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "verified_color",
+      "label": "Verified badge",
+      "default": "#008060"
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Button style"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Background",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_border_color",
+      "label": "Border",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "button_border_width",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Border width",
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Border radius",
+      "default": 2
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg_color",
+      "label": "Hover background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text_color",
+      "label": "Hover text",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_border_color",
+      "label": "Hover border",
+      "default": "#000000"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product reviews carousel"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,295 @@
+{% doc %}
+  @prompt
+    reate a premium skincare hero section as a Shopify Liquid section.
+    Layout: two columns.
+    
+    Left Column:
+    – Large luxury-style headline: ‘YOUR SKIN SHOULDN’T HAVE TO SUFFER FROM MODERN STRESSORS’
+    – Subheading paragraph with elegant, thin typography
+    – Minimal bordered button labeled ‘LEARN MORE’
+    – All text should be editable from Shopify Customizer (schema settings).
+    
+    Right Column:
+    – Large product image (glass serum pipette with dripping texture).
+    – The image should be selectable from theme editor (image picker).
+    – Image aligned to the right with lots of white space.
+    
+    Design:
+    – Clean white background
+    – Thin letter-spacing for luxury feel
+    – 2-column flex layout
+    – Responsive for mobile (image moves below text, centered)
+    – Use modern CSS inside the section, not external files
+    – Add soft fade-in animation on scroll
+    
+    Schema:
+    – headline (text)
+    – description (textarea)
+    – button_label (text)
+    – button_link (url)
+    – right_image (image_picker)
+    
+    Output:
+    – A complete Shopify Liquid section with HTML + inline CSS + full schema.
+    – Code only.
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-skincare-hero-{{ ai_gen_id }} {
+    background-color: #ffffff;
+    padding: 80px 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .ai-skincare-hero-{{ ai_gen_id }}.ai-visible-{{ ai_gen_id }} {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .ai-skincare-hero-container-{{ ai_gen_id }} {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .ai-skincare-hero-left-{{ ai_gen_id }} {
+    flex: 1;
+    padding-right: 40px;
+  }
+
+  .ai-skincare-hero-headline-{{ ai_gen_id }} {
+    font-size: 48px;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    color: #000000;
+    margin: 0 0 30px 0;
+    text-transform: uppercase;
+  }
+
+  .ai-skincare-hero-description-{{ ai_gen_id }} {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    color: #666666;
+    margin: 0 0 40px 0;
+    max-width: 500px;
+  }
+
+  .ai-skincare-hero-button-{{ ai_gen_id }} {
+    display: inline-block;
+    padding: 14px 40px;
+    border: 1px solid #000000;
+    background-color: transparent;
+    color: #000000;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+
+  .ai-skincare-hero-button-{{ ai_gen_id }}:hover {
+    background-color: #000000;
+    color: #ffffff;
+  }
+
+  .ai-skincare-hero-right-{{ ai_gen_id }} {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .ai-skincare-hero-image-wrapper-{{ ai_gen_id }} {
+    max-width: 500px;
+    width: 100%;
+  }
+
+  .ai-skincare-hero-image-{{ ai_gen_id }} {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .ai-skincare-hero-image-placeholder-{{ ai_gen_id }} {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-skincare-hero-image-placeholder-{{ ai_gen_id }} svg {
+    width: 100%;
+    height: 100%;
+    max-width: 300px;
+    max-height: 400px;
+    opacity: 0.3;
+  }
+
+  @media screen and (max-width: 990px) {
+    .ai-skincare-hero-container-{{ ai_gen_id }} {
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .ai-skincare-hero-left-{{ ai_gen_id }} {
+      padding-right: 0;
+      text-align: center;
+    }
+
+    .ai-skincare-hero-headline-{{ ai_gen_id }} {
+      font-size: 36px;
+    }
+
+    .ai-skincare-hero-description-{{ ai_gen_id }} {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .ai-skincare-hero-right-{{ ai_gen_id }} {
+      justify-content: center;
+    }
+
+    .ai-skincare-hero-image-wrapper-{{ ai_gen_id }} {
+      max-width: 400px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-skincare-hero-{{ ai_gen_id }} {
+      padding: 60px 20px;
+    }
+
+    .ai-skincare-hero-headline-{{ ai_gen_id }} {
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .ai-skincare-hero-description-{{ ai_gen_id }} {
+      font-size: 14px;
+    }
+
+    .ai-skincare-hero-button-{{ ai_gen_id }} {
+      padding: 12px 30px;
+      font-size: 11px;
+    }
+  }
+{% endstyle %}
+
+<div class="ai-skincare-hero-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-skincare-hero-container-{{ ai_gen_id }}">
+    <div class="ai-skincare-hero-left-{{ ai_gen_id }}">
+      {% if block.settings.headline != blank %}
+        <h1 class="ai-skincare-hero-headline-{{ ai_gen_id }}">{{ block.settings.headline }}</h1>
+      {% endif %}
+
+      {% if block.settings.description != blank %}
+        <div class="ai-skincare-hero-description-{{ ai_gen_id }}">{{ block.settings.description }}</div>
+      {% endif %}
+
+      {% if block.settings.button_label != blank %}
+        <a href="{{ block.settings.button_link }}" class="ai-skincare-hero-button-{{ ai_gen_id }}">
+          {{ block.settings.button_label }}
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="ai-skincare-hero-right-{{ ai_gen_id }}">
+      <div class="ai-skincare-hero-image-wrapper-{{ ai_gen_id }}">
+        {% if block.settings.right_image %}
+          <img
+            src="{{ block.settings.right_image | image_url: width: 1000 }}"
+            alt="{{ block.settings.right_image.alt | escape }}"
+            class="ai-skincare-hero-image-{{ ai_gen_id }}"
+            loading="lazy"
+            width="{{ block.settings.right_image.width }}"
+            height="{{ block.settings.right_image.height }}"
+          >
+        {% else %}
+          <div class="ai-skincare-hero-image-placeholder-{{ ai_gen_id }}">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const observer{{ ai_gen_id }} = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ai-visible-{{ ai_gen_id }}');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    const heroSection{{ ai_gen_id }} = document.querySelector('.ai-skincare-hero-{{ ai_gen_id }}');
+    if (heroSection{{ ai_gen_id }}) {
+      observer{{ ai_gen_id }}.observe(heroSection{{ ai_gen_id }});
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Skincare hero",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "YOUR SKIN SHOULDN'T HAVE TO SUFFER FROM MODERN STRESSORS"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover our premium skincare collection, meticulously crafted to protect and rejuvenate your skin against the challenges of modern life."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "LEARN MORE"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Product image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skincare hero"
+    }
+  ]
+}
+{% endschema %}

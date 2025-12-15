@@ -1,0 +1,1356 @@
+{% doc %}
+  @prompt
+    Create a fully customizable navigation/header section exactly like the AMRA Skincare website layout.
+    
+    Requirements:
+    
+    GENERAL LAYOUT:
+    • A clean, minimal white header with perfect spacing and alignment.
+    • Three-column layout:
+        LEFT: Hamburger menu icon (3-line minimal icon)
+        CENTER: Logo centered perfectly in the middle
+        RIGHT: Search bar, Cart icon with item count, Login icon
+    • Above the header, add a language selector dropdown on the left.
+    • All elements must be individually customizable from theme settings.
+    
+    HAMBURGER MENU:
+    • Exact 3-line minimal icon like reference (equal width + spacing).
+    • Customize: size, thickness, color, hover color, spacing.
+    • Opens a slide-in menu (left or right selectable).
+    • Add close button inside the drawer.
+    • Drawer width, background, link color, animation speed must be customizable.
+    
+    LOGO SECTION:
+    • Logo centered (not affected by left/right elements).
+    • Allow uploading custom logo.
+    • Customize: size, max-width, padding, alignment.
+    
+    SEARCH BAR:
+    • Minimal line-style search input like reference.
+    • Magnifying glass icon on left.
+    • Placeholder “Search…”
+    • Customize: width, border style, color, placeholder color, text size.
+    
+    CART ICON:
+    • Minimal black bag icon just like reference.
+    • Show dynamic cart count (circle or number beside icon).
+    • Customize: icon size, color, badge color, badge size.
+    
+    LOGIN ICON:
+    • Round profile icon matching reference styling.
+    • Customize: size, color, hover effect.
+    
+    LANGUAGE SELECTOR (TOP-LEFT):
+    • Box style dropdown like reference.
+    • Flag icon + text + arrow.
+    • Customize: background, font size, border, padding.
+    
+    HEADER STYLE CUSTOMIZATION:
+    • Full width or boxed width options.
+    • Adjustable padding (top, bottom, left, right).
+    • Adjustable spacing between icons.
+    • Sticky header option.
+    • Add light shadow option.
+    
+    MOBILE RESPONSIVE:
+    • The layout must collapse correctly.
+    • Logo stays centered.
+    • Hamburger replaces desktop navigation.
+    • Icons scale proportionally.
+    
+    OUTPUT:
+    • Provide as a single Liquid section., Update the header section so the right-side icons look exactly like the reference:
+    
+    SEARCH ICON:
+    • Thin-line magnifying glass icon exactly like the screenshot.
+    • Icon on the left, text placeholder “Search…” to the right.
+    • A thin underline below the input.
+    • Spacing between icon and text must match the screenshot.
+    • Entire search bar style must be minimal and slim.
+    
+    CART ICON:
+    • Black shopping bag icon exactly like the screenshot (flat, minimal).
+    • Show cart count inside the bag in white text.
+    • Count should be centered and small, exactly like the reference.
+    • Icon should be fully customizable: size, color, hover color, count color.
+    
+    LOGIN ICON:
+    • Circular profile icon exactly like the screenshot.
+    • Thin-line style with outline circle.
+    • Text “Log In” placed on the right, same spacing as reference.
+    • Customize: icon size, color, text color, spacing.
+    
+    GENERAL REQUIREMENTS (important):
+    • Use these exact icons and spacing style.
+    • Make everything 100% customizable from theme settings.
+    • Search, Cart, and Login must sit on the RIGHT side of the navbar.
+    • They must visually match the AMRA Skincare style in the screenshot.
+    • Include settings for icon size, spacing, colors, hover effects, and padding.
+    • Ensure icons stay clean and sharp on all screen sizes.
+    • Include the icons as SVGs so they render exactly like the screenshot.
+    
+    Please regenerate the header with these updated icon styles.
+    , that language change button make that work , make whole backgoroud white fully , add everthing in Hamburger with proper heading and link
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-header-{{ ai_gen_id }} {
+    width: 100%;
+    background-color: {{ block.settings.header_bg_color }};
+    position: relative;
+    z-index: 100;
+  }
+
+  .ai-header-{{ ai_gen_id }}.sticky {
+    position: sticky;
+    top: 0;
+  }
+
+  {% if block.settings.header_shadow %}
+    .ai-header-{{ ai_gen_id }} {
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+  {% endif %}
+
+  .ai-header-lang-bar-{{ ai_gen_id }} {
+    background-color: {{ block.settings.header_bg_color }};
+    padding: {{ block.settings.lang_bar_padding }}px 0;
+    border-bottom: 1px solid {{ block.settings.header_border_color }};
+  }
+
+  .ai-header-lang-container-{{ ai_gen_id }} {
+    {% if block.settings.header_width == 'full' %}
+      max-width: 100%;
+      padding: 0 {{ block.settings.header_padding_horizontal }}px;
+    {% else %}
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 {{ block.settings.header_padding_horizontal }}px;
+    {% endif %}
+  }
+
+  .ai-header-lang-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    display: inline-block;
+  }
+
+  .ai-header-lang-selector-{{ ai_gen_id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: {{ block.settings.lang_selector_padding }}px {{ block.settings.lang_selector_padding | times: 1.5 }}px;
+    background-color: {{ block.settings.lang_selector_bg }};
+    border: 1px solid {{ block.settings.lang_selector_border }};
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: {{ block.settings.lang_selector_font_size }}px;
+    color: {{ block.settings.lang_selector_text_color }};
+    transition: background-color 0.2s ease;
+  }
+
+  .ai-header-lang-selector-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.lang_selector_hover_bg }};
+  }
+
+  .ai-header-lang-flag-{{ ai_gen_id }} {
+    width: 20px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-header-lang-arrow-{{ ai_gen_id }} {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    transition: transform 0.2s ease;
+  }
+
+  .ai-header-lang-wrapper-{{ ai_gen_id }}.active .ai-header-lang-arrow-{{ ai_gen_id }} {
+    transform: rotate(180deg);
+  }
+
+  .ai-header-lang-dropdown-{{ ai_gen_id }} {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 150px;
+    background-color: {{ block.settings.lang_selector_bg }};
+    border: 1px solid {{ block.settings.lang_selector_border }};
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+    z-index: 1000;
+  }
+
+  .ai-header-lang-wrapper-{{ ai_gen_id }}.active .ai-header-lang-dropdown-{{ ai_gen_id }} {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .ai-header-lang-option-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    font-size: {{ block.settings.lang_selector_font_size }}px;
+    color: {{ block.settings.lang_selector_text_color }};
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid {{ block.settings.lang_selector_border }};
+  }
+
+  .ai-header-lang-option-{{ ai_gen_id }}:last-child {
+    border-bottom: none;
+  }
+
+  .ai-header-lang-option-{{ ai_gen_id }}:hover {
+    background-color: {{ block.settings.lang_selector_hover_bg }};
+  }
+
+  .ai-header-lang-option-{{ ai_gen_id }}.active {
+    background-color: {{ block.settings.lang_selector_hover_bg }};
+    font-weight: 600;
+  }
+
+  .ai-header-main-{{ ai_gen_id }} {
+    padding: {{ block.settings.header_padding_vertical }}px 0;
+    background-color: {{ block.settings.header_bg_color }};
+  }
+
+  .ai-header-container-{{ ai_gen_id }} {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: {{ block.settings.icon_spacing }}px;
+    {% if block.settings.header_width == 'full' %}
+      max-width: 100%;
+      padding: 0 {{ block.settings.header_padding_horizontal }}px;
+    {% else %}
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 {{ block.settings.header_padding_horizontal }}px;
+    {% endif %}
+  }
+
+  .ai-header-left-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .ai-header-center-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-header-right-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: {{ block.settings.icon_spacing }}px;
+  }
+
+  .ai-header-hamburger-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: {{ block.settings.hamburger_line_spacing }}px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ai-header-hamburger-line-{{ ai_gen_id }} {
+    width: {{ block.settings.hamburger_size }}px;
+    height: {{ block.settings.hamburger_thickness }}px;
+    background-color: {{ block.settings.hamburger_color }};
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-header-hamburger-{{ ai_gen_id }}:hover .ai-header-hamburger-line-{{ ai_gen_id }} {
+    background-color: {{ block.settings.hamburger_hover_color }};
+  }
+
+  .ai-header-logo-{{ ai_gen_id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ai-header-logo-{{ ai_gen_id }} img {
+    max-width: {{ block.settings.logo_max_width }}px;
+    height: auto;
+    display: block;
+  }
+
+  .ai-header-search-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.search_icon_spacing }}px;
+  }
+
+  .ai-header-search-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.search_icon_size }}px;
+    height: {{ block.settings.search_icon_size }}px;
+    stroke: {{ block.settings.search_icon_color }};
+    stroke-width: {{ block.settings.search_icon_stroke }};
+    flex-shrink: 0;
+  }
+
+  .ai-header-search-input-wrapper-{{ ai_gen_id }} {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-header-search-{{ ai_gen_id }} {
+    width: {{ block.settings.search_width }}px;
+    padding: {{ block.settings.search_padding_vertical }}px 0;
+    border: none;
+    background: transparent;
+    font-size: {{ block.settings.search_text_size }}px;
+    color: {{ block.settings.search_text_color }};
+    outline: none;
+  }
+
+  .ai-header-search-{{ ai_gen_id }}::placeholder {
+    color: {{ block.settings.search_placeholder_color }};
+  }
+
+  .ai-header-search-underline-{{ ai_gen_id }} {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: {{ block.settings.search_border_width }}px;
+    background-color: {{ block.settings.search_border_color }};
+    transition: background-color 0.3s ease;
+  }
+
+  .ai-header-search-{{ ai_gen_id }}:focus ~ .ai-header-search-underline-{{ ai_gen_id }} {
+    background-color: {{ block.settings.search_focus_color }};
+  }
+
+  .ai-header-cart-{{ ai_gen_id }} {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: {{ block.settings.cart_icon_padding }}px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+  }
+
+  .ai-header-cart-{{ ai_gen_id }}:hover {
+    opacity: 0.7;
+  }
+
+  .ai-header-cart-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.cart_icon_size }}px;
+    height: {{ block.settings.cart_icon_size }}px;
+    fill: {{ block.settings.cart_icon_color }};
+    stroke: none;
+  }
+
+  .ai-header-cart-count-{{ ai_gen_id }} {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: {{ block.settings.cart_count_color }};
+    font-size: {{ block.settings.cart_count_size }}px;
+    font-weight: {{ block.settings.cart_count_weight }};
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .ai-header-login-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: {{ block.settings.login_icon_padding }}px;
+    display: flex;
+    align-items: center;
+    gap: {{ block.settings.login_text_spacing }}px;
+    transition: opacity 0.2s ease;
+  }
+
+  .ai-header-login-{{ ai_gen_id }}:hover {
+    opacity: 0.7;
+  }
+
+  .ai-header-login-icon-{{ ai_gen_id }} {
+    width: {{ block.settings.login_icon_size }}px;
+    height: {{ block.settings.login_icon_size }}px;
+    stroke: {{ block.settings.login_icon_color }};
+    stroke-width: {{ block.settings.login_icon_stroke }};
+    fill: none;
+  }
+
+  .ai-header-login-text-{{ ai_gen_id }} {
+    font-size: {{ block.settings.login_text_size }}px;
+    color: {{ block.settings.login_text_color }};
+    font-weight: {{ block.settings.login_text_weight }};
+  }
+
+  .ai-header-drawer-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    {% if block.settings.drawer_position == 'left' %}
+      left: 0;
+    {% else %}
+      right: 0;
+    {% endif %}
+    width: {{ block.settings.drawer_width }}px;
+    height: 100vh;
+    background-color: {{ block.settings.drawer_bg }};
+    transform: translateX({% if block.settings.drawer_position == 'left' %}-100%{% else %}100%{% endif %});
+    transition: transform {{ block.settings.drawer_speed }}ms ease;
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .ai-header-drawer-{{ ai_gen_id }}.active {
+    transform: translateX(0);
+  }
+
+  .ai-header-drawer-overlay-{{ ai_gen_id }} {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity {{ block.settings.drawer_speed }}ms ease, visibility {{ block.settings.drawer_speed }}ms ease;
+    z-index: 999;
+  }
+
+  .ai-header-drawer-overlay-{{ ai_gen_id }}.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .ai-header-drawer-header-{{ ai_gen_id }} {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid {{ block.settings.drawer_border_color }};
+  }
+
+  .ai-header-drawer-close-{{ ai_gen_id }} {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  .ai-header-drawer-close-icon-{{ ai_gen_id }} {
+    width: 24px;
+    height: 24px;
+    stroke: {{ block.settings.drawer_link_color }};
+    stroke-width: 2;
+  }
+
+  .ai-header-drawer-nav-{{ ai_gen_id }} {
+    padding: 20px;
+  }
+
+  .ai-header-drawer-section-{{ ai_gen_id }} {
+    margin-bottom: 30px;
+  }
+
+  .ai-header-drawer-heading-{{ ai_gen_id }} {
+    font-size: {{ block.settings.drawer_heading_size }}px;
+    font-weight: {{ block.settings.drawer_heading_weight }};
+    color: {{ block.settings.drawer_heading_color }};
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid {{ block.settings.drawer_border_color }};
+    text-transform: {{ block.settings.drawer_heading_transform }};
+  }
+
+  .ai-header-drawer-link-{{ ai_gen_id }} {
+    display: block;
+    padding: 12px 0;
+    color: {{ block.settings.drawer_link_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.drawer_link_size }}px;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+
+  .ai-header-drawer-link-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.drawer_link_hover_color }};
+    padding-left: 8px;
+  }
+
+  .ai-header-drawer-submenu-{{ ai_gen_id }} {
+    padding-left: 15px;
+    margin-top: 8px;
+  }
+
+  .ai-header-drawer-sublink-{{ ai_gen_id }} {
+    display: block;
+    padding: 8px 0;
+    color: {{ block.settings.drawer_sublink_color }};
+    text-decoration: none;
+    font-size: {{ block.settings.drawer_sublink_size }}px;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+  }
+
+  .ai-header-drawer-sublink-{{ ai_gen_id }}:hover {
+    color: {{ block.settings.drawer_link_hover_color }};
+    padding-left: 8px;
+  }
+
+  @media screen and (max-width: 768px) {
+    .ai-header-container-{{ ai_gen_id }} {
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+    }
+
+    .ai-header-search-{{ ai_gen_id }} {
+      width: 100%;
+      max-width: 150px;
+    }
+
+    .ai-header-login-text-{{ ai_gen_id }} {
+      display: none;
+    }
+
+    .ai-header-logo-{{ ai_gen_id }} img {
+      max-width: {{ block.settings.logo_max_width | times: 0.7 }}px;
+    }
+
+    .ai-header-drawer-{{ ai_gen_id }} {
+      width: 85%;
+      max-width: 320px;
+    }
+  }
+{% endstyle %}
+
+<header-navigation-{{ ai_gen_id }} class="ai-header-{{ ai_gen_id }} {% if block.settings.sticky_header %}sticky{% endif %}" {{ block.shopify_attributes }}>
+  {% if block.settings.show_language_selector %}
+    <div class="ai-header-lang-bar-{{ ai_gen_id }}">
+      <div class="ai-header-lang-container-{{ ai_gen_id }}">
+        <div class="ai-header-lang-wrapper-{{ ai_gen_id }}" data-lang-wrapper>
+          <button class="ai-header-lang-selector-{{ ai_gen_id }}" aria-label="Select language" data-lang-trigger>
+            <span class="ai-header-lang-flag-{{ ai_gen_id }}">🌐</span>
+            <span data-lang-current>{{ localization.available_languages | where: 'iso_code', localization.language.iso_code | first | default: localization.language }}</span>
+            <svg class="ai-header-lang-arrow-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="ai-header-lang-dropdown-{{ ai_gen_id }}" data-lang-dropdown>
+            {% form 'localization', return_to: request.path %}
+              {% for language in localization.available_languages %}
+                <button
+                  type="submit"
+                  name="locale_code"
+                  value="{{ language.iso_code }}"
+                  class="ai-header-lang-option-{{ ai_gen_id }} {% if language.iso_code == localization.language.iso_code %}active{% endif %}"
+                >
+                  <span class="ai-header-lang-flag-{{ ai_gen_id }}">
+                    {% if language.iso_code == 'en' %}🇬🇧
+                    {% elsif language.iso_code == 'es' %}🇪🇸
+                    {% elsif language.iso_code == 'fr' %}🇫🇷
+                    {% elsif language.iso_code == 'de' %}🇩🇪
+                    {% elsif language.iso_code == 'it' %}🇮🇹
+                    {% elsif language.iso_code == 'pt' %}🇵🇹
+                    {% elsif language.iso_code == 'ja' %}🇯🇵
+                    {% elsif language.iso_code == 'zh' %}🇨🇳
+                    {% elsif language.iso_code == 'ko' %}🇰🇷
+                    {% elsif language.iso_code == 'ar' %}🇸🇦
+                    {% elsif language.iso_code == 'hi' %}🇮🇳
+                    {% else %}🌐
+                    {% endif %}
+                  </span>
+                  <span>{{ language.endonym_name }}</span>
+                </button>
+              {% endfor %}
+            {% endform %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="ai-header-main-{{ ai_gen_id }}">
+    <div class="ai-header-container-{{ ai_gen_id }}">
+      <div class="ai-header-left-{{ ai_gen_id }}">
+        <button class="ai-header-hamburger-{{ ai_gen_id }}" aria-label="Open menu" data-drawer-trigger>
+          <span class="ai-header-hamburger-line-{{ ai_gen_id }}"></span>
+          <span class="ai-header-hamburger-line-{{ ai_gen_id }}"></span>
+          <span class="ai-header-hamburger-line-{{ ai_gen_id }}"></span>
+        </button>
+      </div>
+
+      <div class="ai-header-center-{{ ai_gen_id }}">
+        <a href="/" class="ai-header-logo-{{ ai_gen_id }}">
+          {% if block.settings.logo %}
+            <img src="{{ block.settings.logo | image_url: width: 400 }}" alt="{{ shop.name }}" width="200" height="auto" loading="eager">
+          {% else %}
+            <span style="font-size: 24px; font-weight: 600; color: {{ block.settings.hamburger_color }};">{{ shop.name }}</span>
+          {% endif %}
+        </a>
+      </div>
+
+      <div class="ai-header-right-{{ ai_gen_id }}">
+        <div class="ai-header-search-wrapper-{{ ai_gen_id }}">
+          <svg class="ai-header-search-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <div class="ai-header-search-input-wrapper-{{ ai_gen_id }}">
+            <input type="search" class="ai-header-search-{{ ai_gen_id }}" placeholder="{{ block.settings.search_placeholder }}" aria-label="Search">
+            <span class="ai-header-search-underline-{{ ai_gen_id }}"></span>
+          </div>
+        </div>
+
+        <a href="/cart" class="ai-header-cart-{{ ai_gen_id }}" aria-label="Shopping cart">
+          <svg class="ai-header-cart-icon-{{ ai_gen_id }}" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          </svg>
+          {% if cart.item_count > 0 %}
+            <span class="ai-header-cart-count-{{ ai_gen_id }}">{{ cart.item_count }}</span>
+          {% endif %}
+        </a>
+
+        <a href="/account" class="ai-header-login-{{ ai_gen_id }}" aria-label="Account">
+          <svg class="ai-header-login-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path>
+            <path d="M6.168 18.849A4 4 0 0 1 10 16h4a4 4 0 0 1 3.834 2.855"></path>
+          </svg>
+          {% if block.settings.show_login_text %}
+            <span class="ai-header-login-text-{{ ai_gen_id }}">{{ block.settings.login_text }}</span>
+          {% endif %}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-header-drawer-overlay-{{ ai_gen_id }}" data-drawer-overlay></div>
+  <div class="ai-header-drawer-{{ ai_gen_id }}" data-drawer>
+    <div class="ai-header-drawer-header-{{ ai_gen_id }}">
+      <span style="font-size: 18px; font-weight: 600; color: {{ block.settings.drawer_link_color }};">Menu</span>
+      <button class="ai-header-drawer-close-{{ ai_gen_id }}" aria-label="Close menu" data-drawer-close>
+        <svg class="ai-header-drawer-close-icon-{{ ai_gen_id }}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="ai-header-drawer-nav-{{ ai_gen_id }}">
+      {% for link in linklists[block.settings.menu].links %}
+        <div class="ai-header-drawer-section-{{ ai_gen_id }}">
+          {% if link.links != blank %}
+            <h3 class="ai-header-drawer-heading-{{ ai_gen_id }}">{{ link.title }}</h3>
+            <div class="ai-header-drawer-submenu-{{ ai_gen_id }}">
+              {% for child_link in link.links %}
+                <a href="{{ child_link.url }}" class="ai-header-drawer-sublink-{{ ai_gen_id }}">{{ child_link.title }}</a>
+              {% endfor %}
+            </div>
+          {% else %}
+            <a href="{{ link.url }}" class="ai-header-drawer-link-{{ ai_gen_id }}">{{ link.title }}</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </nav>
+  </div>
+</header-navigation-{{ ai_gen_id }}>
+
+<script>
+  (function() {
+    class HeaderNavigation{{ ai_gen_id }} extends HTMLElement {
+      constructor() {
+        super();
+        this.drawer = this.querySelector('[data-drawer]');
+        this.overlay = this.querySelector('[data-drawer-overlay]');
+        this.trigger = this.querySelector('[data-drawer-trigger]');
+        this.closeBtn = this.querySelector('[data-drawer-close]');
+        this.langWrapper = this.querySelector('[data-lang-wrapper]');
+        this.langTrigger = this.querySelector('[data-lang-trigger]');
+        this.langDropdown = this.querySelector('[data-lang-dropdown]');
+      }
+
+      connectedCallback() {
+        if (this.trigger && this.closeBtn) {
+          this.trigger.addEventListener('click', () => this.openDrawer());
+          this.closeBtn.addEventListener('click', () => this.closeDrawer());
+          this.overlay.addEventListener('click', () => this.closeDrawer());
+        }
+
+        if (this.langTrigger && this.langWrapper) {
+          this.langTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            this.toggleLanguageDropdown();
+          });
+
+          document.addEventListener('click', (e) => {
+            if (!this.langWrapper.contains(e.target)) {
+              this.closeLanguageDropdown();
+            }
+          });
+        }
+      }
+
+      openDrawer() {
+        this.drawer.classList.add('active');
+        this.overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      closeDrawer() {
+        this.drawer.classList.remove('active');
+        this.overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+
+      toggleLanguageDropdown() {
+        this.langWrapper.classList.toggle('active');
+      }
+
+      closeLanguageDropdown() {
+        this.langWrapper.classList.remove('active');
+      }
+    }
+
+    customElements.define('header-navigation-{{ ai_gen_id }}', HeaderNavigation{{ ai_gen_id }});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "AMRA header navigation",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "General layout"
+    },
+    {
+      "type": "select",
+      "id": "header_width",
+      "label": "Width",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full width"
+        },
+        {
+          "value": "boxed",
+          "label": "Boxed"
+        }
+      ],
+      "default": "boxed"
+    },
+    {
+      "type": "color",
+      "id": "header_bg_color",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "header_border_color",
+      "label": "Border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "label": "Sticky header",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "header_shadow",
+      "label": "Drop shadow",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "header_padding_vertical",
+      "min": 10,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "header_padding_horizontal",
+      "min": 10,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "label": "Horizontal padding",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "icon_spacing",
+      "min": 10,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon spacing",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Language selector"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "Show language selector",
+      "default": true,
+      "info": "Configure available languages in your store settings"
+    },
+    {
+      "type": "range",
+      "id": "lang_bar_padding",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Bar padding",
+      "default": 8
+    },
+    {
+      "type": "color",
+      "id": "lang_selector_bg",
+      "label": "Selector background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "lang_selector_hover_bg",
+      "label": "Selector hover background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "lang_selector_border",
+      "label": "Selector border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "lang_selector_text_color",
+      "label": "Selector text",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "lang_selector_font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Font size",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "lang_selector_padding",
+      "min": 4,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Padding",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Hamburger menu"
+    },
+    {
+      "type": "range",
+      "id": "hamburger_size",
+      "min": 16,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "hamburger_thickness",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "unit": "px",
+      "label": "Line thickness",
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "hamburger_line_spacing",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "unit": "px",
+      "label": "Line spacing",
+      "default": 5
+    },
+    {
+      "type": "color",
+      "id": "hamburger_color",
+      "label": "Color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "hamburger_hover_color",
+      "label": "Hover color",
+      "default": "#666666"
+    },
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "logo_max_width",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Max width",
+      "default": 150
+    },
+    {
+      "type": "header",
+      "content": "Search bar"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Placeholder text",
+      "default": "Search..."
+    },
+    {
+      "type": "range",
+      "id": "search_width",
+      "min": 100,
+      "max": 300,
+      "step": 10,
+      "unit": "px",
+      "label": "Width",
+      "default": 180
+    },
+    {
+      "type": "range",
+      "id": "search_text_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "search_padding_vertical",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "unit": "px",
+      "label": "Vertical padding",
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "search_icon_size",
+      "min": 14,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "search_icon_stroke",
+      "min": 1,
+      "max": 2,
+      "step": 0.5,
+      "label": "Icon stroke width",
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "id": "search_icon_spacing",
+      "min": 6,
+      "max": 16,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon spacing",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "search_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "search_placeholder_color",
+      "label": "Placeholder color",
+      "default": "#999999"
+    },
+    {
+      "type": "color",
+      "id": "search_icon_color",
+      "label": "Icon color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "search_border_width",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "unit": "px",
+      "label": "Underline width",
+      "default": 1
+    },
+    {
+      "type": "color",
+      "id": "search_border_color",
+      "label": "Underline color",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "color",
+      "id": "search_focus_color",
+      "label": "Focus underline color",
+      "default": "#000000"
+    },
+    {
+      "type": "header",
+      "content": "Cart icon"
+    },
+    {
+      "type": "range",
+      "id": "cart_icon_size",
+      "min": 18,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "cart_icon_padding",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon padding",
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "cart_icon_color",
+      "label": "Icon color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "cart_count_color",
+      "label": "Count text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "cart_count_size",
+      "min": 8,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Count font size",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "cart_count_weight",
+      "min": 400,
+      "max": 700,
+      "step": 100,
+      "label": "Count font weight",
+      "default": 600
+    },
+    {
+      "type": "header",
+      "content": "Login icon"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_login_text",
+      "label": "Show login text",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "login_text",
+      "label": "Login text",
+      "default": "Log In"
+    },
+    {
+      "type": "range",
+      "id": "login_icon_size",
+      "min": 18,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon size",
+      "default": 22
+    },
+    {
+      "type": "range",
+      "id": "login_icon_stroke",
+      "min": 1,
+      "max": 2,
+      "step": 0.5,
+      "label": "Icon stroke width",
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "id": "login_icon_padding",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "unit": "px",
+      "label": "Icon padding",
+      "default": 6
+    },
+    {
+      "type": "color",
+      "id": "login_icon_color",
+      "label": "Icon color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "login_text_spacing",
+      "min": 4,
+      "max": 12,
+      "step": 2,
+      "unit": "px",
+      "label": "Text spacing",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "login_text_size",
+      "min": 12,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Text size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "login_text_color",
+      "label": "Text color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "login_text_weight",
+      "min": 400,
+      "max": 600,
+      "step": 100,
+      "label": "Text weight",
+      "default": 400
+    },
+    {
+      "type": "header",
+      "content": "Drawer menu"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "drawer_position",
+      "label": "Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "drawer_width",
+      "min": 250,
+      "max": 500,
+      "step": 10,
+      "unit": "px",
+      "label": "Width",
+      "default": 350
+    },
+    {
+      "type": "range",
+      "id": "drawer_speed",
+      "min": 200,
+      "max": 600,
+      "step": 50,
+      "unit": "ms",
+      "label": "Animation speed",
+      "default": 300
+    },
+    {
+      "type": "color",
+      "id": "drawer_bg",
+      "label": "Background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "drawer_border_color",
+      "label": "Border",
+      "default": "#e6e6e6"
+    },
+    {
+      "type": "header",
+      "content": "Drawer headings"
+    },
+    {
+      "type": "color",
+      "id": "drawer_heading_color",
+      "label": "Heading color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "drawer_heading_size",
+      "min": 14,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "label": "Heading font size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "drawer_heading_weight",
+      "min": 400,
+      "max": 700,
+      "step": 100,
+      "label": "Heading font weight",
+      "default": 600
+    },
+    {
+      "type": "select",
+      "id": "drawer_heading_transform",
+      "label": "Heading text transform",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "uppercase",
+          "label": "Uppercase"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalize"
+        }
+      ],
+      "default": "uppercase"
+    },
+    {
+      "type": "header",
+      "content": "Drawer links"
+    },
+    {
+      "type": "color",
+      "id": "drawer_link_color",
+      "label": "Link color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "drawer_link_hover_color",
+      "label": "Link hover color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "drawer_link_size",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Link font size",
+      "default": 15
+    },
+    {
+      "type": "color",
+      "id": "drawer_sublink_color",
+      "label": "Sublink color",
+      "default": "#666666"
+    },
+    {
+      "type": "range",
+      "id": "drawer_sublink_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Sublink font size",
+      "default": 14
+    }
+  ],
+  "presets": [
+    {
+      "name": "AMRA header navigation"
+    }
+  ]
+}
+{% endschema %}
